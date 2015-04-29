@@ -20,7 +20,7 @@ Our design for CONIKS focuses on making consistency checks more efficient. First
 #### Merkle Prefix Trees
 We achieve these properties by requiring each provider to maintain all of the bindings it manages in a tamper-evident data structure called a binary Merkle prefix tree.
 
-![](https://github.com/coniks-sys/coniks-ref-implementation/blob/gh-pages/MerklePrefixTree.jpg)
+![CONIKS Merkle Prefix Tree](https://github.com/coniks-sys/coniks-ref-implementation/blob/gh-pages/MerklePrefixTree.jpg)
 
 Merkle trees give us the nice property that the root node represents the state of the entire structure because each node in the tree contains the hash of its two subtrees below it. From this, we get the property that any change in one of the leaf nodes containing a key binding results in a change in the value of the root hash. So when identity providers create the snapshots of their directory, all they do is generate the root of their directory tree and digitally sign it for non-repudiation.
 
